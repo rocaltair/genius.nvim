@@ -18,6 +18,27 @@ local default_opts = {
             temperature = 0.5,
         },
     },
+    config_qwen_coder = {
+        api_type = 'qwen_coder',
+        api_key = "ollama",
+        base_url = "http://localhost:11434",   -- using ollama
+        chat_options = {
+            max_tokens = 32768,
+            model = "qwen3-coder:latest",
+            temperature = 0.5,
+        },
+        infill_marks = {
+            completion = "请仅补全以下代码片段中缺失的部分。不要重复输出已有的代码，只需提供后续内容。\n\n",
+            prefix = "<|fim_prefix|>",
+            suffix = "<|fim_suffix|>",
+            middle = "<|fim_middle|>",
+        },
+        infill_options = {
+            max_tokens = 256,
+            model = "qwen3-coder:latest",
+            temperature = 0.5,
+        },
+    },
     config_deepseek = {
         api_type = 'llama_cpp',
         base_url = "http://127.0.0.1:8080",
